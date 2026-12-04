@@ -11,61 +11,66 @@ const FONT = 'font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sa
 
 // Papers behind the figure and table. read: false = checked against the abstract only (shown as "not read in full").
 export const REFS = {
-  bull1998: { cite: 'Bull et al. 1998', doi: '10.1038/ng0398-219', read: false },
-  strautnieks1998: { cite: 'Strautnieks et al. 1998', doi: '10.1038/3034', read: false },
+  bull1998: { cite: 'Bull et al. 1998', doi: '10.1038/ng0398-219', read: true },
+  strautnieks1998: { cite: 'Strautnieks et al. 1998', doi: '10.1038/3034', read: true },
   devree1998: { cite: 'de Vree et al. 1998', doi: '10.1073/pnas.95.1.282', read: true },
   paulusma2006: { cite: 'Paulusma et al. 2006', doi: '10.1002/hep.21212', read: true },
   sambrotta2014: { cite: 'Sambrotta et al. 2014', doi: '10.1038/ng.2918', read: true },
   kazmierczak2015: { cite: 'Kazmierczak et al. 2015', doi: '10.1523/JNEUROSCI.1965-15.2015', read: true },
   gomezospina2016: { cite: 'Gomez-Ospina et al. 2016', doi: '10.1038/ncomms10713', read: true },
-  gonzales2017: { cite: 'Gonzales et al. 2017', doi: '10.1002/hep.28779', read: false },
+  gonzales2017: { cite: 'Gonzales et al. 2017', doi: '10.1002/hep.28779', read: true },
   qiu2017: { cite: 'Qiu et al. 2017', doi: '10.1002/hep.29020', read: true },
   maddirevula2019: { cite: 'Maddirevula et al. 2019', doi: '10.1038/s41436-018-0288-x', read: true },
   unlusoy2019: { cite: 'Ünlüsoy Aksu et al. 2019', doi: '10.1002/hep4.1320', read: true },
+  sultan2018: { cite: 'Sultan et al. 2018', doi: '10.1002/hep.29516', read: true },
   gao2020: { cite: 'Gao et al. 2020', doi: '10.1002/hep.31087', read: true },
-  zhang2020: { cite: 'Zhang et al. 2020', doi: '10.1111/liv.14422', read: false },
-  luan2020: { cite: 'Luan et al. 2020', doi: '10.1136/jmedgenet-2019-106706', read: false },
+  zhang2020: { cite: 'Zhang et al. 2020', doi: '10.1111/liv.14422', read: true },
+  luan2020: { cite: 'Luan et al. 2020', doi: '10.1136/jmedgenet-2019-106706', read: true },
   mandato2021: { cite: 'Mandato et al. 2021', doi: '10.1186/s13023-021-01775-8', read: true },
 };
 
 // The ten types. ggt: serum GGT in the disease. Texts: [English, French].
 export const TYPES = [
-  { type: 'PFIC1', gene: 'ATP8B1', protein: 'FIC1', ggt: 'low', refs: ['bull1998', 'paulusma2006', 'gomezospina2016'],
+  { type: 'PFIC1', gene: 'ATP8B1', protein: 'FIC1', ggt: 'low', refs: ['bull1998', 'paulusma2006'],
     where: ['Canalicular membrane', 'Membrane canaliculaire'],
-    role: ['Aminophospholipid flippase that keeps phosphatidylserine on the inner leaflet of the canalicular membrane. In Atp8b1-deficient mice phosphatidylserine reached the bile, the membrane resisted hydrophobic bile salts less, and their transport into bile was impaired although BSEP was in place.',
-      'Flippase d’aminophospholipides qui maintient la phosphatidylsérine sur le feuillet interne de la membrane canaliculaire. Chez la souris déficiente en Atp8b1, la phosphatidylsérine passait dans la bile, la membrane résistait moins aux sels biliaires hydrophobes, et leur transport vers la bile était altéré alors que BSEP était en place.'] },
-  { type: 'PFIC2', gene: 'ABCB11', protein: 'BSEP', ggt: 'low', refs: ['strautnieks1998', 'gomezospina2016'],
+    role: ['FIC1 is a P-type ATPase that flips aminophospholipids, mainly phosphatidylserine, from the outer to the inner leaflet of the canalicular membrane. The resulting asymmetry keeps the outer leaflet rigid and resistant to the detergent action of bile salts; when it is lost, bile salts extract phosphatidylserine and cholesterol from the membrane, and the loss of cholesterol probably impairs BSEP activity.',
+      'FIC1 est une ATPase de type P qui transfère les aminophospholipides, surtout la phosphatidylsérine, du feuillet externe vers le feuillet interne de la membrane canaliculaire. Cette asymétrie maintient le feuillet externe rigide et résistant à l’action détergente des sels biliaires ; quand elle est perdue, les sels biliaires extraient de la membrane la phosphatidylsérine et le cholestérol, et la perte de cholestérol altère probablement l’activité de BSEP.'] },
+  { type: 'PFIC2', gene: 'ABCB11', protein: 'BSEP', ggt: 'low', refs: ['strautnieks1998', 'paulusma2006', 'gomezospina2016'],
     where: ['Canalicular membrane', 'Membrane canaliculaire'],
-    role: ['Bile salt export pump: pumps bile salts from the hepatocyte into the bile canaliculus.', 'Pompe d’export des sels biliaires : les pompe de l’hépatocyte vers le canalicule biliaire.'] },
-  { type: 'PFIC3', gene: 'ABCB4', protein: 'MDR3', ggt: 'high', refs: ['devree1998'],
+    role: ['Bile salt export pump: an ATP-binding cassette (ABC) transporter of the canalicular membrane, found only in the liver, that pumps bile salts into the canaliculus against their concentration gradient. The osmotic gradient this creates draws water into the canaliculus, making bile salt secretion the main driver of bile flow. When it fails, little bile salt reaches the bile ducts, so GGT stays bound to the (undamaged) biliary epithelium and serum GGT remains normal.',
+      'Pompe d’export des sels biliaires : transporteur ABC de la membrane canaliculaire, propre au foie, qui pompe les sels biliaires vers le canalicule contre leur gradient de concentration. Le gradient osmotique ainsi créé attire l’eau dans le canalicule, ce qui fait de la sécrétion des sels biliaires le principal moteur du flux biliaire. Quand elle fait défaut, peu de sels biliaires atteignent les canaux biliaires : la GGT reste liée à l’épithélium biliaire (intact) et la GGT sérique reste normale.'] },
+  { type: 'PFIC3', gene: 'ABCB4', protein: 'MDR3', ggt: 'high', refs: ['devree1998', 'paulusma2006', 'strautnieks1998'],
     where: ['Canalicular membrane', 'Membrane canaliculaire'],
-    role: ['Translocates phosphatidylcholine into bile; MDR3 was absent from the canaliculi of patients’ livers. Mice without its homologue secrete no biliary phospholipid and develop bile-duct proliferation and fibrosis.',
-      'Transloque la phosphatidylcholine dans la bile ; MDR3 était absente des canalicules dans le foie des patients. Les souris sans son homologue ne sécrètent pas de phospholipides biliaires et développent une prolifération des canaux biliaires et une fibrose.'] },
+    role: ['MDR3 is an ABC transporter that translocates phosphatidylcholine across the canalicular membrane into bile. There, phosphatidylcholine associates with bile salts and blunts their detergent action; without it, the detergent bile salts damage the biliary epithelium, which then releases GGT into the blood.',
+      'MDR3 est un transporteur ABC qui transloque la phosphatidylcholine à travers la membrane canaliculaire vers la bile. La phosphatidylcholine s’y associe aux sels biliaires et atténue leur action détergente ; sans elle, les sels biliaires détergents endommagent l’épithélium biliaire, qui libère alors de la GGT dans le sang.'] },
   { type: 'PFIC4', gene: 'TJP2', protein: 'ZO-2', ggt: 'low', refs: ['sambrotta2014'],
     where: ['Tight junctions', 'Jonctions serrées'],
-    role: ['Scaffold of the tight junctions that seal the canaliculus; without it claudin-1 fails to localise and the junctions are disrupted.', 'Charpente des jonctions serrées qui scellent le canalicule ; sans elle, la claudine-1 ne se localise pas et les jonctions sont désorganisées.'] },
+    role: ['ZO-2 is a cytosolic scaffold of the tight junctions that seal the canaliculus. It binds claudins and cytoskeletal proteins and is needed to place claudin-1 at the junctions between hepatocytes and between cholangiocytes; without it, the junctions lack the densest part of the zona occludens.',
+      'ZO-2 est une protéine cytosolique de charpente des jonctions serrées qui scellent le canalicule. Elle se lie aux claudines et au cytosquelette, et elle est nécessaire pour placer la claudine-1 aux jonctions entre hépatocytes et entre cholangiocytes ; sans elle, les jonctions perdent la partie la plus dense de la zonula occludens.'] },
   { type: 'PFIC5', gene: 'NR1H4', protein: 'FXR', ggt: 'low', refs: ['gomezospina2016'],
     where: ['Nucleus (liver and intestine)', 'Noyau (foie et intestin)'],
-    role: ['Bile acid-activated nuclear receptor; patients had no detectable BSEP at the canaliculi. In the intestine FXR regulates FGF19, which represses bile acid synthesis (CYP7A1) in the liver.',
-      'Récepteur nucléaire activé par les acides biliaires ; chez les patients, BSEP était indétectable aux canalicules. Dans l’intestin, FXR régule FGF19, qui réprime la synthèse des acides biliaires (CYP7A1) dans le foie.'] },
-  { type: 'PFIC6', gene: 'SLC51A', protein: 'OSTα', ggt: 'high', refs: ['gao2020'],
+    role: ['FXR is a bile acid-activated nuclear receptor. With its partner RXR, it binds response elements (IR-1) of its target genes, among them SHP and ABCB11, the first FXR target gene identified. In the intestine, FXR regulates FGF19, which represses bile acid synthesis in the liver.',
+      'FXR est un récepteur nucléaire activé par les acides biliaires. Avec son partenaire RXR, il se lie aux éléments de réponse (IR-1) de ses gènes cibles, parmi lesquels SHP et ABCB11, le premier gène cible de FXR identifié. Dans l’intestin, FXR régule FGF19, qui réprime la synthèse des acides biliaires dans le foie.'] },
+  { type: 'PFIC6', gene: 'SLC51A', protein: 'OSTα', ggt: 'high', refs: ['sultan2018', 'gao2020'],
     where: ['Basolateral membrane of the enterocyte', 'Membrane basolatérale de l’entérocyte'],
-    role: ['With OSTβ, exports bile acids from the intestinal cell into the portal blood (enterohepatic circulation); deficiency gave cholestasis, liver fibrosis and congenital diarrhoea.',
-      'Avec OSTβ, exporte les acides biliaires de la cellule intestinale vers le sang porte (cycle entérohépatique) ; le déficit a donné une cholestase, une fibrose hépatique et une diarrhée congénitale.'] },
-  { type: 'PFIC7', gene: 'USP53', protein: 'USP53', ggt: 'low', refs: ['kazmierczak2015', 'maddirevula2019', 'zhang2020'],
+    role: ['OSTα and OSTβ form a heterodimer that exports bile acids across the basolateral membrane of the ileal enterocyte into the portal blood, by facilitated diffusion. Neither subunit reaches the plasma membrane without the other. OSTα–OSTβ is also expressed in hepatocytes and cholangiocytes.',
+      'OSTα et OSTβ forment un hétérodimère qui exporte les acides biliaires à travers la membrane basolatérale de l’entérocyte iléal vers le sang porte, par diffusion facilitée. Aucune des deux sous-unités n’atteint la membrane plasmique sans l’autre. OSTα–OSTβ est aussi exprimé dans les hépatocytes et les cholangiocytes.'] },
+  { type: 'PFIC7', gene: 'USP53', protein: 'USP53', ggt: 'low', refs: ['kazmierczak2015', 'zhang2020', 'maddirevula2019'],
     where: ['Tight junctions', 'Jonctions serrées'],
-    role: ['Binds the tight-junction scaffolds TJP1 and TJP2 through its C-terminal tail; cholestasis with low GGT, with or without hearing loss.', 'Se lie aux protéines de charpente des jonctions serrées TJP1 et TJP2 par sa queue C-terminale ; cholestase à GGT basse, avec ou sans surdité.'] },
+    role: ['USP53 belongs to the deubiquitinating enzymes but has a catalytically inactive protease domain. Its C-terminal tail binds the tight-junction scaffolds TJP1 and TJP2, which makes it part of the tight-junction complex; without it, less TJP2 and claudin-1 are found at the canalicular tight junctions, which are elongated.',
+      'USP53 appartient aux enzymes de déubiquitination mais son domaine protéase est catalytiquement inactif. Sa queue C-terminale se lie aux protéines de charpente TJP1 et TJP2, ce qui l’intègre au complexe des jonctions serrées ; sans elle, on trouve moins de TJP2 et de claudine-1 aux jonctions serrées canaliculaires, qui sont allongées.'] },
   { type: 'PFIC8', gene: 'KIF12', protein: 'KIF12', ggt: 'high', refs: ['unlusoy2019', 'maddirevula2019'],
-    where: ['Microtubules (place in the liver not settled)', 'Microtubules (place dans le foie non établie)'],
-    role: ['Kinesin, a microtubule motor protein; cholestasis with high GGT, sclerosing cholangitis in some families.', 'Kinésine, moteur moléculaire des microtubules ; cholestase à GGT élevée, cholangite sclérosante dans certaines familles.'] },
+    where: ['Microtubules (localization in the liver unclear)', 'Microtubules (localisation dans le foie incertaine)'],
+    role: ['KIF12 is a kinesin, a motor protein that moves cargo such as organelles along microtubules, with a possible role in cell polarity. Its expression depends on HNF-1β, a transcription factor whose deficiency disturbs bile-duct development.',
+      'KIF12 est une kinésine, moteur moléculaire qui déplace des cargaisons comme les organites le long des microtubules, avec un rôle possible dans la polarité cellulaire. Son expression dépend de HNF-1β, facteur de transcription dont le déficit perturbe le développement des canaux biliaires.'] },
   { type: 'PFIC9', gene: 'ZFYVE19', protein: 'ZFYVE19', ggt: 'high', refs: ['luan2020', 'mandato2021'],
     where: ['Centrioles and primary cilia', 'Centrioles et cils primaires'],
-    role: ['Regulator of abscission at the end of cell division; patients’ cells have abnormal centrioles and cilia; congenital hepatic fibrosis and sclerosing cholangiopathy.',
-      'Régulateur de l’abscission en fin de division cellulaire ; les cellules des patients ont des centrioles et des cils anormaux ; fibrose hépatique congénitale et cholangiopathie sclérosante.'] },
+    role: ['ZFYVE19 (ANCHR) regulates abscission, the final separation of two daughter cells at the midbody. The midbody and the centriole then move to the same site of the cell surface, where the primary cilium forms; without ZFYVE19, cells have supernumerary centrioles and abnormal ciliary axonemes.',
+      'ZFYVE19 (ANCHR) régule l’abscission, la séparation finale des deux cellules filles au niveau du corps intermédiaire. Le corps intermédiaire et le centriole migrent ensuite au même site de la surface cellulaire, où se forme le cil primaire ; sans ZFYVE19, les cellules ont des centrioles surnuméraires et des axonèmes ciliaires anormaux.'] },
   { type: 'PFIC10', gene: 'MYO5B', protein: 'MYO5B', ggt: 'low', refs: ['qiu2017', 'gonzales2017'],
     where: ['Recycling endosomes, apical side', 'Endosomes de recyclage, pôle apical'],
-    role: ['Motor protein that, with RAB11A, targets BSEP to the canalicular membrane; in patients BSEP staining at the canaliculi was weak or displaced.',
-      'Moteur moléculaire qui, avec RAB11A, adresse BSEP à la membrane canaliculaire ; chez les patients, le marquage de BSEP aux canalicules était faible ou déplacé.'] },
+    role: ['MYO5B binds to RAB11A and moves BSEP-loaded RAB11A-positive vesicles to the canalicular membrane, where BSEP is unloaded by membrane fusion.',
+      'MYO5B se lie à RAB11A et déplace les vésicules RAB11A-positives chargées de BSEP vers la membrane canaliculaire, où BSEP est délivrée par fusion membranaire.'] },
 ];
 const BY_GENE = new Map(TYPES.map((t) => [t.gene, t]));
 
@@ -99,7 +104,6 @@ export function pficInfographic(hl = new Set()) {
   // legend
   s += `<rect x="10" y="8" width="14" height="11" rx="3" fill="${LOW.fill}" stroke="${LOW.stroke}"/>` + text(30, 18, T('serum GGT normal or low', 'GGT sérique normale ou basse'), { size: 10 });
   s += `<rect x="190" y="8" width="14" height="11" rx="3" fill="${HIGH.fill}" stroke="${HIGH.stroke}"/>` + text(210, 18, T('serum GGT high', 'GGT sérique élevée'), { size: 10 });
-  s += text(W - 10, 18, T('Schematic, not to scale', 'Schéma, sans échelle'), { size: 10, anchor: 'end', fill: MUTED });
 
   // blood, two hepatocytes, canaliculus
   s += `<rect x="10" y="36" width="44" height="514" rx="6" fill="#f3dede"/>` + text(36, 293, T('Blood (sinusoid)', 'Sang (sinusoïde)'), { size: 11, anchor: 'middle', rotate: -90, fill: MUTED });
@@ -196,7 +200,7 @@ export const mechanism = {
         <td>${t.ggt === 'high' ? T('high', 'élevée') : T('normal or low', 'normale ou basse')}</td><td class="num">${n.get(t.gene)}</td>
         <td>${t.refs.map(refLink).join('; ')}</td></tr>`;
     }).join('');
-    const head = [T('Type', 'Type'), T('Gene (protein)', 'Gène (protéine)'), T('Where it acts', 'Où elle agit'), T('Role, and what fails', 'Rôle, et ce qui fait défaut'),
+    const head = [T('Type', 'Type'), T('Gene (protein)', 'Gène (protéine)'), T('Where it acts', 'Où elle agit'), T('Mechanism', 'Mécanisme'),
       T('Serum GGT', 'GGT sérique'), T('Patients in PytheasDB', 'Patients dans PytheasDB'), T('Sources', 'Sources')];
     const table = `<div class="table-wrap"><table class="data mechanism"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
     const name = hl.size ? [...hl].map((g) => BY_GENE.get(g).type).join('_') : 'all';
@@ -208,7 +212,7 @@ export const mechanism = {
       ...(Object.values(REFS).some((r) => !r.read) ? [T('(not read in full): checked against the abstract only.', '(non lu en entier) : vérifié sur le résumé seulement.')] : []),
     ];
     return { figures: [{ name: `pfic_mechanism_${name}`, svg: pficInfographic(hl) }], html: table,
-      csv: { name: 'pfic_mechanism', rows: TYPES.map((t) => ({ type: t.type, gene: t.gene, protein: t.protein, where: t.where[0], role: t.role[0], serum_ggt: t.ggt,
+      csv: { name: 'pfic_mechanism', rows: TYPES.map((t) => ({ type: t.type, gene: t.gene, protein: t.protein, where: t.where[0], mechanism: t.role[0], serum_ggt: t.ggt,
         patients: n.get(t.gene), sources: t.refs.map((k) => `${REFS[k].cite} doi:${REFS[k].doi}`).join('; ') })) }, notes };
   },
 };
