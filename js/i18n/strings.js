@@ -22,7 +22,7 @@ const S = {
     analysisNames: {
       overview: 'Overview', phenomeprint: 'Phenomeprint', survival: 'Survival', onset: 'Age at first symptoms',
       symptoms: 'Symptoms', variants: 'Variant types', zygosity: 'Zygosity', cadd: 'CADD scores', sex: 'Sex',
-      birth: 'Birth', treatments: 'Treatments', patients: 'Patients', articles: 'Articles', clusters: 'ALPHI clusters',
+      birth: 'Birth', treatments: 'Treatments', patients: 'Patients', articles: 'Articles', clusters: 'ALPHI clusters', mechanism: 'PFIC: proteins and mechanisms',
       help: 'Help', lab: 'Laboratory value', term: 'Symptom', treatment: 'Treatment',
     },
     values: {
@@ -91,7 +91,7 @@ const S = {
     analysisNames: {
       overview: 'Aperçu', phenomeprint: 'Phénomeprint', survival: 'Survie', onset: 'Âge aux premiers symptômes',
       symptoms: 'Symptômes', variants: 'Types de variants', zygosity: 'Zygotie', cadd: 'Scores CADD', sex: 'Sexe',
-      birth: 'Naissance', treatments: 'Traitements', patients: 'Patients', articles: 'Articles', clusters: 'Groupes ALPHI',
+      birth: 'Naissance', treatments: 'Traitements', patients: 'Patients', articles: 'Articles', clusters: 'Groupes ALPHI', mechanism: 'PFIC : protéines et mécanismes',
       help: 'Aide', lab: 'Valeur biologique', term: 'Symptôme', treatment: 'Traitement',
     },
     values: {

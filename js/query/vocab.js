@@ -101,7 +101,7 @@ export const FRENCH = {
             status: 'statut', consanguinity: 'consanguinité', cluster: 'groupe', decade: 'décennie' },
   analyses: { overview: 'aperçu', phenomeprint: 'phenomeprint', survival: 'survie', onset: 'début', symptoms: 'symptômes', variants: 'types de variants',
               zygosity: 'zygotie', cadd: 'scores cadd', sex: 'sexe', birth: 'naissance', treatments: 'traitements', patients: 'patients',
-              articles: 'articles', clusters: 'groupes alphi', help: 'aide' },
+              articles: 'articles', clusters: 'groupes alphi', mechanism: 'mécanisme', help: 'aide' },
 };
 
 /** Order of the fields in the canonical form. */

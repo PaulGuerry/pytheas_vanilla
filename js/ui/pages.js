@@ -37,7 +37,7 @@ function browse({ ctx, L }) {
     [qlink(`gene:${g}`, L, T('overview', 'aperçu')), qlink(`survival gene:${g}`, L, T('survival', 'survie')), qlink(`variants gene:${g}`, L, T('variants', 'variants')),
       qlink(`cadd gene:${g}`, L, 'CADD')].join(' · ')] }));
   const pRows = Object.entries(lex.pfic_aliases || {}).map(([k, v]) => ({ text: `${k} ${v.gene}`, cells: [esc(k), `<i>${esc(v.gene)}</i>`,
-    [qlink(k, L, T('overview', 'aperçu')), qlink(`survival ${k}`, L, T('survival', 'survie')), qlink(`symptoms ${k}`, L, T('symptoms', 'symptômes'))].join(' · ')] }));
+    [qlink(k, L, T('overview', 'aperçu')), qlink(`survival ${k}`, L, T('survival', 'survie')), qlink(`symptoms ${k}`, L, T('symptoms', 'symptômes')), qlink(`mechanism ${k}`, L, T('mechanism', 'mécanisme'))].join(' · ')] }));
   const runs = [...(ctx.runs || [])].sort((a, b) => a.n - b.n);
   const aRows = runs.map((r) => ({ text: `${r.label.en} ${r.genes.join(' ')}`, cells: [esc(r.label[getLang()] || r.label.en),
     r.genes.length > 6 ? `${r.genes.length} ${T('genes', 'gènes')}` : r.genes.map((g) => `<i>${esc(g)}</i>`).join(', '), fmtN(r.n), r.ranks.map((k) => k.k).join(', '),
@@ -57,7 +57,7 @@ function browse({ ctx, L }) {
     ${sec('diseases', T('Diseases', 'Maladies'), T('Disease labels as reported (no merging); a patient can have two labels.', 'Libellés de maladie tels que rapportés (sans regroupement) ; un patient peut avoir deux libellés.'),
       [T('Disease', 'Maladie'), T('Patients', 'Patients'), T('Genes', 'Gènes'), T('Queries', 'Requêtes')], dRows)}
     ${sec('genes', T('Genes', 'Gènes'), '', [T('Gene', 'Gène'), T('Patients', 'Patients'), T('Diseases', 'Maladies'), T('Queries', 'Requêtes')], gRows)}
-    ${sec('pfic', T('PFIC types', 'Types de PFIC'), T('PFIC1–10: PFIC with the gene of the type.', 'PFIC1–10 : PFIC avec le gène du type.'), [T('Type', 'Type'), T('Gene', 'Gène'), T('Queries', 'Requêtes')], pRows)}
+    ${sec('pfic', T('PFIC types', 'Types de PFIC'), T('PFIC1–10: PFIC with the gene of the type. The infographic of all ten:', 'PFIC1–10 : PFIC avec le gène du type. L’infographie des dix :') + ' ' + qlink('mechanism', L), [T('Type', 'Type'), T('Gene', 'Gène'), T('Queries', 'Requêtes')], pRows)}
     ${sec('alphi', T('ALPHI cohorts', 'Cohortes ALPHI'), T('Cohorts clustered by ALPHI for this release; k: eligible numbers of clusters, ALPHI’s choice first.', 'Cohortes regroupées par ALPHI pour cette version ; k : nombres de groupes éligibles, le choix d’ALPHI en premier.'),
       [T('Cohort', 'Cohorte'), T('Genes', 'Gènes'), T('Patients', 'Patients'), 'k', T('Queries', 'Requêtes')], aRows)}
     ${sec('labs', T('Laboratory values', 'Valeurs biologiques'), T('Units converted at the build.', 'Unités converties à la construction.'),
@@ -82,6 +82,7 @@ const ANALYSIS_TEXT = {
   patients: ['The patient records, with their articles.', 'Les fiches des patients, avec leurs articles.', 'patients MVID year:2015-2026'],
   articles: ['The articles reporting the patients.', 'Les articles rapportant les patients.', 'articles MYO5B'],
   clusters: ['The ALPHI clustering of the cohort: UMAP map, phenomeprints, stability and genes by cluster.', 'La partition ALPHI de la cohorte : carte UMAP, phénomeprints, stabilité et gènes par groupe.', 'clusters MYO5B'],
+  mechanism: ['An infographic of the PFIC proteins: where each acts and what fails, with serum GGT and sources; a gene or type named is highlighted.', 'Une infographie des protéines des PFIC : où chacune agit et ce qui fait défaut, avec la GGT sérique et les sources ; un gène ou un type nommé est mis en évidence.', 'mechanism PFIC2'],
   help: ['A short reminder of the syntax.', 'Un court rappel de la syntaxe.', 'help'],
 };
 // [English text, French text, English example, French example]: examples are shown as written, prefixes included

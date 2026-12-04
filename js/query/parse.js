@@ -107,9 +107,13 @@ export function parse(input, L) {
         else if (!OPTIONS[t.key](t.value)) err('bad_option_value', t, { key: t.key, value: t.value });
         else ast.options[t.key] = t.value;
         break;
-      case 'analysis': case 'lab': case 'example':
-        err('analysis_position', t, { word: t.text });
+      case 'analysis': case 'lab': case 'example': {
+        // offer the same query with this word moved to the front, when the front holds no analysis yet
+        const front = !tokens.slice(0, tokens.indexOf(t)).some((x) => ['analysis', 'lab', 'example'].includes(x.type));
+        const rest = (input.slice(0, t.start) + input.slice(t.end)).replace(/\s+/g, ' ').trim();
+        err('analysis_position', t, { word: t.text, suggestions: front && rest ? [{ text: `${t.text} ${rest}`, whole: true }] : [] });
         break;
+      }
       case 'facet':
         err('unknown_word', t, { word: t.text, suggestions: [] });
         break;

@@ -116,3 +116,4 @@ table.syntax td:nth-child(3) { white-space: normal; }
 .page table.data td { white-space: normal; }
 .sponsors img { height: 40px; margin-right: 24px; vertical-align: middle; }
 .sponsors img.ipsen { height: 150px; margin: -56px -32px; }
+table.data tr.faded td { opacity: 0.45; }

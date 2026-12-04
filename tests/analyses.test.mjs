@@ -27,6 +27,7 @@ const QUERIES = [
   'cholestasis', 'pruritus by gene stats=on', 'variants ABCB11 vs ABCB4 stats=on', 'zygosity PFIC by gene', 'cadd PFIC by gene',
   'sex ARC syndrome vs THES2 stats=on', 'birth PFIC by gene', 'ALT PFIC by gene', 'ALT PFIC by gene x=onset', 'treatments PFIC',
   'odevixibat by gene', 'patients MVID', 'articles MYO5B', 'clusters MYO5B', 'survival MYO5B by cholestasis',
+  'mechanism', 'mechanism PFIC2', 'mechanism MYO5B vs ATP8B1', 'mechanism LSR',
 ];
 
 for (const lang of ['en', 'fr']) {
@@ -124,4 +125,29 @@ test('every example chip and every query of the example pool runs', async () => 
     const out = await run(q);
     assert.ok(out && (out.figures?.length || out.html), q);
   }
+});
+
+test('PFIC infographic: highlights the genes named, counts PFIC patients, and every reference is used', async () => {
+  const { TYPES, REFS } = await import('../js/analyses/mechanism.js');
+  const all = run('mechanism');
+  const two = run('mechanism PFIC2');
+  assert.match(two.figures[0].svg, /<rect[^>]*fill="#1f6fb2"/);    // BSEP drawn highlighted
+  assert.doesNotMatch(all.figures[0].svg, /<rect[^>]*fill="#1f6fb2"/);
+  assert.equal(two.figures[0].name, 'pfic_mechanism_PFIC2');
+  for (const r of all.csv.rows) {
+    const n = rel.patients.filter((p) => (p.dis || []).includes('PFIC') && (p.gene || []).includes(r.gene)).length;
+    assert.equal(r.patients, n, r.type);
+  }
+  const used = new Set(TYPES.flatMap((t) => t.refs));
+  assert.deepEqual([...used].sort(), Object.keys(REFS).sort());
+  assert.ok(run('mechanism LSR').notes.some((t) => t.includes('LSR')));
+});
+
+test('an analysis word written last is offered at the front', () => {
+  const a = parse('PFIC info', L);
+  assert.ok(!a.ok);
+  const d = a.diagnostics.find((x) => x.code === 'analysis_position');
+  assert.equal(d.suggestions[0].text, 'info PFIC');
+  assert.ok(parse(d.suggestions[0].text, L).ok);
+  assert.equal(parse('survival PFIC info', L).diagnostics.find((x) => x.code === 'analysis_position').suggestions.length, 0);
 });

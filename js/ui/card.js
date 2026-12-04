@@ -48,6 +48,7 @@ export function errorCard(ast, query, onSuggestion) {
     if (!b) return;
     const d = ast.diagnostics[+b.dataset.d];
     let text = b.dataset.text;
+    if (d.suggestions?.[0]?.whole) { onSuggestion(text); return; }   // a whole corrected query
     if (d.code === 'unknown_value') {
       const tok = query.slice(d.start, d.end);
       text = tok.replace(d.value, /\s/.test(text) ? `"${text}"` : text);

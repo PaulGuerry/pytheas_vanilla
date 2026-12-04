@@ -21,6 +21,7 @@ export const ANALYSES = [
   { id: 'patients', names: { en: ['patients', 'cases'], fr: ['cas'] }, options: [] },
   { id: 'articles', names: { en: ['articles', 'references'], fr: ['references'] }, options: [] },
   { id: 'clusters', names: { en: ['clusters', 'alphi'], fr: ['groupes alphi'] }, options: ['k'] },
+  { id: 'mechanism', names: { en: ['mechanism', 'info', 'infographic', 'pathway'], fr: ['mecanisme', 'infographie'] }, options: [] },
   { id: 'help', names: { en: ['help', '?'], fr: ['aide'] }, options: [] },
   // reached through the first word of the query, not through a keyword
   // a laboratory variable written first; 'longitudinal ALT' is also read as 'ALT'

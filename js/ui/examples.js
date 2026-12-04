@@ -28,4 +28,6 @@ export const POOL = [
   'ALT PFIC by gene x=onset',
   'symptoms THES1 vs THES2 stats=on',
   'articles MYO5B',
+  'mechanism PFIC2',
+  'mechanism MYO5B',
 ];
